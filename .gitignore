@@ -7,4 +7,3 @@ server/storage/
 .DS_Store
 Thumbs.db
 ~$*.docx
-.claude/
