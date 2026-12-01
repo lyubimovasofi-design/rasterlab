@@ -38,6 +38,17 @@ export async function blobToBitmap(blob) {
   return scaled;
 }
 
+/**
+ * Загружает data URL в ImageBitmap через элемент <img>.
+ * fetch() для data: запрещён политикой CSP (connect-src 'self'), а img-src data: разрешён.
+ */
+export async function dataUrlToBitmap(dataUrl) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  return createImageBitmap(img);
+}
+
 /** Экспорт холста в файл заданного формата и скачивание. */
 export function downloadCanvas(canvas, format, fileName, quality = 0.92) {
   let source = canvas;

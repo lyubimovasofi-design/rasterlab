@@ -12,7 +12,7 @@ import { rotate90, flipHorizontal, flipVertical, normalizeRect, resizeNearest } 
 import { hexToRgba, rgbToHex, PALETTE } from '../editor/color.js';
 import { TOOLS, TOOL_HINTS } from '../editor/tools.js';
 import {
-  MAX_SIDE, blobToBitmap, downloadCanvas, drawShape, makeThumbnail, snapAngle, snapSquare, toImageData,
+  MAX_SIDE, blobToBitmap, dataUrlToBitmap, downloadCanvas, drawShape, makeThumbnail, snapAngle, snapSquare, toImageData,
 } from '../editor/canvasUtils.js';
 
 const DRAFT_KEY = 'rasterlab.draft';
@@ -144,8 +144,8 @@ export default function EditorPage() {
   const [dims, setDims] = useState({ w: 800, h: 600 });
   const [zoom, setZoom] = useState(1);
   const [tool, setTool] = useState('brush');
-  const [color, setColor] = useState('#2d2a6e');
-  const [color2, setColor2] = useState('#ffb84d');
+  const [color, setColor] = useState('#1e2321');
+  const [color2, setColor2] = useState('#f2c230');
   const [size, setSize] = useState(8);
   const [opacity, setOpacity] = useState(100);
   const [shapeMode, setShapeMode] = useState('stroke');
@@ -283,7 +283,7 @@ export default function EditorPage() {
           setDoc({ id: null, userId: null, meta: null });
           const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
           if (draft?.dataUrl) {
-            const bmp = await createImageBitmap(await (await fetch(draft.dataUrl)).blob());
+            const bmp = await dataUrlToBitmap(draft.dataUrl);
             if (cancelled) return;
             loadBitmap(bmp);
             toast('Восстановлен несохранённый черновик', 'info');
@@ -377,7 +377,7 @@ export default function EditorPage() {
     }
     if (tool === 'picker') {
       const [r, g, b, a] = ctx().getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data;
-      if (a === 0) return toast('Прозрачный пиксель — цвет не выбран', 'info');
+      if (a === 0) return toast('Под курсором прозрачный пиксель, цвет не изменён', 'info');
       (e.altKey ? setColor2 : setColor)(rgbToHex(r, g, b));
       return;
     }
@@ -728,7 +728,7 @@ export default function EditorPage() {
               <Icon d={t.icon} />
             </button>
           ))}
-          <div className="swatches" title="Основной / дополнительный цвет (X — поменять)">
+          <div className="swatches" title="Основной и дополнительный цвет. Поменять местами: X">
             <label className="swatch swatch-main" style={{ background: color }}>
               <input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Основной цвет" />
             </label>
@@ -776,7 +776,7 @@ export default function EditorPage() {
                   onContextMenu={(e) => { e.preventDefault(); setColor2(c); }} />
               ))}
             </div>
-            <p className="hint">ЛКМ — основной, ПКМ — дополнительный цвет</p>
+            <p className="hint">Левая кнопка мыши выбирает основной цвет, правая — дополнительный.</p>
           </section>
 
           <section>
@@ -857,7 +857,7 @@ export default function EditorPage() {
         <span>Холст: {dims.w}×{dims.h} px</span>
         <span>{cursor ? `X: ${cursor.x}, Y: ${cursor.y}` : '—'}</span>
         <span>Масштаб: {Math.round(zoom * 100)}%</span>
-        <span className="status-hint">Ctrl+колесо — масштаб · перетащите файл или вставьте из буфера (Ctrl+V)</span>
+        <span className="status-hint">Масштаб: Ctrl и колесо мыши. Файл можно перетащить на холст или вставить через Ctrl+V</span>
       </div>
 
       {modal === 'new' && <NewCanvasModal onClose={() => setModal(null)} onCreate={newCanvas} />}

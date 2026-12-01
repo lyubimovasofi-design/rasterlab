@@ -22,7 +22,11 @@ export default function RegisterPage() {
   const [serverError, setServerError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+  const set = (key) => (e) => {
+    setForm({ ...form, [key]: e.target.value });
+    // Сообщение об ошибке поля скрывается, как только пользователь начинает его исправлять
+    if (errors[key]) setErrors(({ [key]: _, ...rest }) => rest);
+  };
 
   const submit = async (e) => {
     e.preventDefault();
