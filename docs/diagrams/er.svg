@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .box { fill: #fff; stroke: #2b2366; stroke-width: 2; }
+      .head { fill: #5b4bdb; }
+      .htext { fill: #fff; font-weight: 700; font-size: 17px; }
+      .f { font-size: 14px; fill: #1d1b2e; }
+      .t { font-size: 13px; fill: #6d6a80; }
+      .pk { font-weight: 700; }
+      .fk { fill: #b4318f; }
+      .rel { stroke: #2b2366; stroke-width: 1.8; fill: none; }
+      .card { font-size: 14px; font-weight: 700; fill: #2b2366; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#fbfbfe"/>
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1d1b2e">ER-диаграмма базы данных RasterLab (SQLite, 3НФ)</text>
+
+  <!-- roles -->
+  <g transform="translate(40,80)">
+    <rect class="box" width="230" height="100" rx="8"/>
+    <path class="head" d="M8 0h214a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">roles</text>
+    <text class="f pk" x="14" y="60">🔑 id</text><text class="t" x="140" y="60">INTEGER PK</text>
+    <text class="f" x="14" y="85">name</text><text class="t" x="140" y="85">TEXT UNIQUE</text>
+  </g>
+
+  <!-- users -->
+  <g transform="translate(40,260)">
+    <rect class="box" width="300" height="225" rx="8"/>
+    <path class="head" d="M8 0h284a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">users</text>
+    <text class="f pk" x="14" y="60">🔑 id</text><text class="t" x="160" y="60">INTEGER PK AI</text>
+    <text class="f" x="14" y="85">email</text><text class="t" x="160" y="85">TEXT UNIQUE NN</text>
+    <text class="f" x="14" y="110">username</text><text class="t" x="160" y="110">TEXT UNIQUE NN</text>
+    <text class="f" x="14" y="135">password_hash</text><text class="t" x="160" y="135">TEXT NN (bcrypt)</text>
+    <text class="f fk" x="14" y="160">role_id → roles</text><text class="t" x="160" y="160">INTEGER FK NN</text>
+    <text class="f" x="14" y="185">is_blocked</text><text class="t" x="160" y="185">INTEGER 0/1</text>
+    <text class="f" x="14" y="210">created_at</text><text class="t" x="160" y="210">TEXT (datetime)</text>
+  </g>
+
+  <!-- images -->
+  <g transform="translate(450,200)">
+    <rect class="box" width="320" height="375" rx="8"/>
+    <path class="head" d="M8 0h304a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">images</text>
+    <text class="f pk" x="14" y="60">🔑 id</text><text class="t" x="175" y="60">INTEGER PK AI</text>
+    <text class="f fk" x="14" y="85">user_id → users</text><text class="t" x="175" y="85">FK NN, CASCADE</text>
+    <text class="f fk" x="14" y="110">category_id → categories</text><text class="t" x="175" y="110"></text>
+    <text class="t" x="175" y="128">FK NULL, SET NULL</text>
+    <text class="f" x="14" y="153">title</text><text class="t" x="175" y="153">TEXT 1..100 NN</text>
+    <text class="f" x="14" y="178">description</text><text class="t" x="175" y="178">TEXT ≤ 1000</text>
+    <text class="f" x="14" y="203">width, height</text><text class="t" x="175" y="203">INTEGER 1..4096</text>
+    <text class="f" x="14" y="228">file_name</text><text class="t" x="175" y="228">TEXT UNIQUE</text>
+    <text class="f" x="14" y="253">thumb_name</text><text class="t" x="175" y="253">TEXT UNIQUE</text>
+    <text class="f" x="14" y="278">file_size</text><text class="t" x="175" y="278">INTEGER &gt; 0</text>
+    <text class="f" x="14" y="303">is_public</text><text class="t" x="175" y="303">INTEGER 0/1</text>
+    <text class="f" x="14" y="328">created_at</text><text class="t" x="175" y="328">TEXT</text>
+    <text class="f" x="14" y="353">updated_at</text><text class="t" x="175" y="353">TEXT</text>
+  </g>
+
+  <!-- categories -->
+  <g transform="translate(880,80)">
+    <rect class="box" width="270" height="100" rx="8"/>
+    <path class="head" d="M8 0h254a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">categories</text>
+    <text class="f pk" x="14" y="60">🔑 id</text><text class="t" x="140" y="60">INTEGER PK AI</text>
+    <text class="f" x="14" y="85">name</text><text class="t" x="140" y="85">TEXT UNIQUE NN</text>
+  </g>
+
+  <!-- tags -->
+  <g transform="translate(880,600)">
+    <rect class="box" width="270" height="100" rx="8"/>
+    <path class="head" d="M8 0h254a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">tags</text>
+    <text class="f pk" x="14" y="60">🔑 id</text><text class="t" x="140" y="60">INTEGER PK AI</text>
+    <text class="f" x="14" y="85">name</text><text class="t" x="140" y="85">TEXT UNIQUE NN</text>
+  </g>
+
+  <!-- image_tags -->
+  <g transform="translate(880,330)">
+    <rect class="box" width="270" height="100" rx="8"/>
+    <path class="head" d="M8 0h254a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">image_tags</text>
+    <text class="f pk fk" x="14" y="60">🔑 image_id → images</text>
+    <text class="f pk fk" x="14" y="85">🔑 tag_id → tags</text>
+  </g>
+
+  <!-- likes -->
+  <g transform="translate(330,605)">
+    <rect class="box" width="290" height="125" rx="8"/>
+    <path class="head" d="M8 0h274a8 8 0 0 1 8 8v28H0V8a8 8 0 0 1 8-8z"/>
+    <text class="htext" x="14" y="24">likes</text>
+    <text class="f pk fk" x="14" y="60">🔑 user_id → users</text>
+    <text class="f pk fk" x="14" y="85">🔑 image_id → images</text>
+    <text class="f" x="14" y="110">created_at</text><text class="t" x="160" y="110">TEXT</text>
+  </g>
+
+  <!-- relations -->
+  <path class="rel" d="M155 180 V260"/>
+  <text class="card" x="162" y="200">1</text><text class="card" x="162" y="252">N</text>
+
+  <path class="rel" d="M340 330 H450"/>
+  <text class="card" x="350" y="322">1</text><text class="card" x="432" y="322">N</text>
+
+  <path class="rel" d="M880 130 H820 V310 H770"/>
+  <text class="card" x="866" y="122">1</text><text class="card" x="776" y="302">N</text>
+
+  <path class="rel" d="M770 400 H880"/>
+  <text class="card" x="778" y="392">1</text><text class="card" x="862" y="392">N</text>
+
+  <path class="rel" d="M1015 600 V430"/>
+  <text class="card" x="1022" y="592">1</text><text class="card" x="1022" y="448">N</text>
+
+  <path class="rel" d="M190 485 V660 H330"/>
+  <text class="card" x="197" y="505">1</text><text class="card" x="312" y="652">N</text>
+
+  <path class="rel" d="M560 575 V605"/>
+  <text class="card" x="568" y="590">1</text><text class="card" x="540" y="601">N</text>
+
+  <text x="40" y="745" class="t">PK — первичный ключ, FK — внешний ключ, NN — NOT NULL, AI — AUTOINCREMENT. Связи «многие-ко-многим»: images↔tags (через image_tags), users↔images (через likes).</text>
+</svg>

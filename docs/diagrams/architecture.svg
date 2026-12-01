@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2b2366"/>
+    </marker>
+    <style>
+      .zone { fill: #f3f1ff; stroke: #5b4bdb; stroke-width: 2; stroke-dasharray: 8 5; }
+      .zone2 { fill: #fff6e8; stroke: #e09a2b; stroke-width: 2; stroke-dasharray: 8 5; }
+      .zone3 { fill: #eaf7f0; stroke: #1f9d63; stroke-width: 2; stroke-dasharray: 8 5; }
+      .box { fill: #fff; stroke: #2b2366; stroke-width: 1.6; }
+      .ztitle { font-size: 18px; font-weight: 700; fill: #2b2366; }
+      .b { font-size: 15px; font-weight: 600; fill: #1d1b2e; }
+      .s { font-size: 12.5px; fill: #6d6a80; }
+      .ln { stroke: #2b2366; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .lbl { font-size: 13px; fill: #2b2366; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#fbfbfe"/>
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1d1b2e">Архитектура веб-приложения RasterLab</text>
+
+  <!-- Клиент -->
+  <rect class="zone" x="30" y="60" width="380" height="550" rx="14"/>
+  <text class="ztitle" x="50" y="90">Клиент (браузер) — SPA</text>
+  <rect class="box" x="55" y="110" width="330" height="60" rx="8"/>
+  <text class="b" x="70" y="135">React 19 + React Router 7</text>
+  <text class="s" x="70" y="155">страницы, маршрутизация, lazy-загрузка</text>
+  <rect class="box" x="55" y="185" width="330" height="60" rx="8"/>
+  <text class="b" x="70" y="210">Контексты: AuthContext, Toast</text>
+  <text class="s" x="70" y="230">состояние сессии (JWT в localStorage)</text>
+  <rect class="box" x="55" y="260" width="330" height="95" rx="8"/>
+  <text class="b" x="70" y="285">Модуль редактора (Canvas 2D API)</text>
+  <text class="s" x="70" y="305">инструменты, история undo/redo (Memento),</text>
+  <text class="s" x="70" y="323">filters.js, floodFill.js, transform.js —</text>
+  <text class="s" x="70" y="341">чистые функции над пикселями RGBA</text>
+  <rect class="box" x="55" y="370" width="330" height="60" rx="8"/>
+  <text class="b" x="70" y="395">api.js — HTTP-клиент (fetch)</text>
+  <text class="s" x="70" y="415">JSON, заголовок Authorization: Bearer</text>
+  <rect class="box" x="55" y="445" width="330" height="60" rx="8"/>
+  <text class="b" x="70" y="470">Vite 8 (сборка), Vitest (unit-тесты)</text>
+  <text class="s" x="70" y="490">production-бандл раздаётся Express</text>
+  <text class="s" x="55" y="540">Роли интерфейса: гость, пользователь,</text>
+  <text class="s" x="55" y="558">администратор (защищённые маршруты)</text>
+
+  <!-- Сервер -->
+  <rect class="zone2" x="480" y="60" width="420" height="550" rx="14"/>
+  <text class="ztitle" x="500" y="90">Сервер — Node.js 26 + Express 5</text>
+  <rect class="box" x="505" y="110" width="370" height="60" rx="8"/>
+  <text class="b" x="520" y="135">Middleware безопасности</text>
+  <text class="s" x="520" y="155">helmet (CSP), rate-limit, JSON-лимит 15 МБ</text>
+  <rect class="box" x="505" y="185" width="370" height="60" rx="8"/>
+  <text class="b" x="520" y="210">Routes → auth / validate (zod)</text>
+  <text class="s" x="520" y="230">JWT-проверка, роли, валидация входных данных</text>
+  <rect class="box" x="505" y="260" width="370" height="50" rx="8"/>
+  <text class="b" x="520" y="290">Controllers</text>
+  <rect class="box" x="505" y="325" width="370" height="60" rx="8"/>
+  <text class="b" x="520" y="350">Services (бизнес-логика)</text>
+  <text class="s" x="520" y="370">auth (bcrypt, JWT), images, storage</text>
+  <rect class="box" x="505" y="400" width="370" height="60" rx="8"/>
+  <text class="b" x="520" y="425">Repositories (паттерн Repository)</text>
+  <text class="s" x="520" y="445">параметризованные SQL-запросы</text>
+  <rect class="box" x="505" y="475" width="370" height="50" rx="8"/>
+  <text class="b" x="520" y="505">Swagger UI — /api/docs (OpenAPI 3)</text>
+  <text class="s" x="505" y="560">Слои: Routes → Controllers → Services → Repositories</text>
+  <text class="s" x="505" y="578">Тесты: node:test + supertest (интеграционные)</text>
+
+  <!-- Данные -->
+  <rect class="zone3" x="970" y="60" width="200" height="550" rx="14"/>
+  <text class="ztitle" x="990" y="90">Хранение</text>
+  <rect class="box" x="990" y="440" width="160" height="110" rx="8"/>
+  <text class="b" x="1005" y="468">SQLite</text>
+  <text class="s" x="1005" y="488">node:sqlite</text>
+  <text class="s" x="1005" y="506">7 таблиц, 3НФ,</text>
+  <text class="s" x="1005" y="524">индексы, FK, CHECK</text>
+  <rect class="box" x="990" y="300" width="160" height="110" rx="8"/>
+  <text class="b" x="1005" y="328">Файлы PNG</text>
+  <text class="s" x="1005" y="348">storage/</text>
+  <text class="s" x="1005" y="366">изображения и</text>
+  <text class="s" x="1005" y="384">миниатюры (UUID)</text>
+
+  <!-- Стрелки -->
+  <path class="ln" d="M385 400 H505"/>
+  <text class="lbl" x="398" y="392">REST / JSON</text>
+  <path class="ln" d="M505 418 H385"/>
+  <text class="lbl" x="398" y="436">HTTP 200/4xx</text>
+  <path class="ln" d="M875 440 C930 440 930 495 990 495"/>
+  <text class="lbl" x="925" y="460">SQL</text>
+  <path class="ln" d="M875 355 H990"/>
+  <text class="lbl" x="920" y="347">fs</text>
+</svg>

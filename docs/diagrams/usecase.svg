@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .uc { fill: #fff; stroke: #5b4bdb; stroke-width: 1.8; }
+      .uct { font-size: 14px; fill: #1d1b2e; text-anchor: middle; }
+      .actor { stroke: #1d1b2e; stroke-width: 2; fill: none; }
+      .aname { font-size: 16px; font-weight: 700; text-anchor: middle; fill: #1d1b2e; }
+      .ln { stroke: #6d6a80; stroke-width: 1.3; fill: none; }
+      .inh { stroke: #1d1b2e; stroke-width: 1.6; fill: none; marker-end: url(#tri); }
+      .sys { fill: #f6f5ff; stroke: #2b2366; stroke-width: 2; }
+      .grp { font-size: 13px; fill: #6d6a80; font-style: italic; }
+    </style>
+    <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0L12 6L0 12z" fill="#fff" stroke="#1d1b2e" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="700" fill="#fbfbfe"/>
+  <text x="550" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#1d1b2e">Диаграмма вариантов использования</text>
+  <rect class="sys" x="250" y="55" width="610" height="560" rx="16"/>
+  <text x="555" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2366">Система RasterLab</text>
+
+  <!-- actors -->
+  <g transform="translate(110,150)">
+    <circle class="actor" cx="0" cy="0" r="16"/><path class="actor" d="M0 16V60M-24 32H24M0 60L-20 92M0 60L20 92"/>
+    <text class="aname" y="118">Гость</text>
+  </g>
+  <g transform="translate(110,400)">
+    <circle class="actor" cx="0" cy="0" r="16"/><path class="actor" d="M0 16V60M-24 32H24M0 60L-20 92M0 60L20 92"/>
+    <text class="aname" y="118">Пользователь</text>
+  </g>
+  <g transform="translate(990,400)">
+    <circle class="actor" cx="0" cy="0" r="16"/><path class="actor" d="M0 16V60M-24 32H24M0 60L-20 92M0 60L20 92"/>
+    <text class="aname" y="118">Администратор</text>
+  </g>
+  <!-- обобщение: пользователь наследует возможности гостя, администратор — пользователя -->
+  <path class="inh" d="M110 380 V275"/>
+  <path class="inh" d="M990 540 C 960 680, 200 680, 128 545"/>
+  <text class="grp" x="555" y="660" text-anchor="middle">Администратор обладает всеми возможностями пользователя, пользователь — гостя</text>
+
+  <!-- guest use cases -->
+  <ellipse class="uc" cx="420" cy="125" rx="140" ry="24"/><text class="uct" x="420" y="130">Просматривать галерею, искать</text>
+  <ellipse class="uc" cx="420" cy="180" rx="140" ry="24"/><text class="uct" x="420" y="185">Рисовать в редакторе</text>
+  <ellipse class="uc" cx="420" cy="235" rx="140" ry="24"/><text class="uct" x="420" y="240">Экспортировать PNG/JPEG/WebP</text>
+  <ellipse class="uc" cx="715" cy="180" rx="125" ry="24"/><text class="uct" x="715" y="185">Регистрироваться / входить</text>
+  <path class="ln" d="M135 165 L280 125 M135 170 L280 180 M135 175 L280 235"/>
+  <path class="ln" d="M135 160 C 260 95, 560 95, 600 170"/>
+
+  <!-- user use cases -->
+  <ellipse class="uc" cx="420" cy="320" rx="140" ry="24"/><text class="uct" x="420" y="325">Сохранять работу в облако</text>
+  <ellipse class="uc" cx="420" cy="375" rx="140" ry="24"/><text class="uct" x="420" y="380">Редактировать свою работу</text>
+  <ellipse class="uc" cx="420" cy="430" rx="140" ry="24"/><text class="uct" x="420" y="435">Удалять свою работу</text>
+  <ellipse class="uc" cx="420" cy="485" rx="140" ry="24"/><text class="uct" x="420" y="490">Публиковать / скрывать</text>
+  <ellipse class="uc" cx="420" cy="540" rx="140" ry="24"/><text class="uct" x="420" y="545">Ставить отметки «нравится»</text>
+  <path class="ln" d="M135 420 L280 320 M135 425 L280 375 M135 430 L280 430 M135 435 L280 485 M135 440 L280 540"/>
+
+  <!-- admin use cases -->
+  <ellipse class="uc" cx="715" cy="320" rx="125" ry="24"/><text class="uct" x="715" y="325">Смотреть статистику</text>
+  <ellipse class="uc" cx="715" cy="375" rx="125" ry="24"/><text class="uct" x="715" y="380">Блокировать пользователей</text>
+  <ellipse class="uc" cx="715" cy="430" rx="125" ry="24"/><text class="uct" x="715" y="435">Назначать роли</text>
+  <ellipse class="uc" cx="715" cy="485" rx="125" ry="24"/><text class="uct" x="715" y="490">Управлять категориями</text>
+  <ellipse class="uc" cx="715" cy="540" rx="125" ry="24"/><text class="uct" x="715" y="545">Удалять любые работы</text>
+  <path class="ln" d="M965 420 L840 320 M965 425 L840 375 M965 430 L840 430 M965 435 L840 485 M965 440 L840 540"/>
+</svg>
