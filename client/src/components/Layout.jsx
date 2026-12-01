@@ -47,7 +47,7 @@ export default function Layout() {
       </main>
       {!isEditor && (
         <footer className="footer">
-          RasterLab · курсовой проект «Разработка SPA графического редактора растровой графики» · 2026
+          Курсовой проект «Разработка SPA графического редактора растровой графики», 2026
         </footer>
       )}
     </div>

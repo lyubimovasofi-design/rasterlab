@@ -46,7 +46,7 @@ const generators = {
   checker: (x, y) => (((x >> 4) + (y >> 4)) % 2 ? [40, 40, 60] : [240, 200, 80]),
   rings: (x, y, w, h) => {
     const d = Math.hypot(x - w / 2, y - h / 2);
-    return [clamp(128 + 127 * Math.sin(d / 6)), clamp(60 + 40 * Math.cos(d / 10)), clamp(160 + 90 * Math.sin(d / 14))];
+    return [clamp(205 + 45 * Math.sin(d / 6)), clamp(140 + 70 * Math.cos(d / 10)), clamp(70 + 50 * Math.sin(d / 14))];
   },
   pixelHeart: (x, y) => {
     const map = [

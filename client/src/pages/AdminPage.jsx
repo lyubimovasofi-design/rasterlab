@@ -139,7 +139,7 @@ function UsersTab() {
                           onClick={() => patch(u, { isBlocked: !u.isBlocked }, u.isBlocked ? 'Пользователь разблокирован' : 'Пользователь заблокирован')}>
                           {u.isBlocked ? 'Разблокировать' : 'Заблокировать'}
                         </button>
-                        <button className="btn btn-sm btn-danger" disabled={self} onClick={() => remove(u)} aria-label="Удалить">🗑</button>
+                        <button className="btn btn-sm btn-danger" disabled={self} onClick={() => remove(u)} >Удалить</button>
                       </td>
                     </tr>
                   );
@@ -211,7 +211,7 @@ function CategoriesTab() {
                     <>
                       <button className="btn btn-sm btn-ghost" onClick={() => { setEditId(c.id); setEditName(c.name); }}>Переименовать</button>
                       <button className="btn btn-sm btn-danger" onClick={() => window.confirm(`Удалить категорию «${c.name}»? Работы останутся без категории.`)
-                        && run(() => api.deleteCategory(c.id), 'Категория удалена')}>🗑</button>
+                        && run(() => api.deleteCategory(c.id), 'Категория удалена')}>Удалить</button>
                     </>
                   )}
                 </td>

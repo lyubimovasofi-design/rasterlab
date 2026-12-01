@@ -91,7 +91,7 @@ export default function ImagePage() {
 
   return (
     <div className="page">
-      <Link to={-1} className="back-link" onClick={(e) => { e.preventDefault(); navigate(-1); }}>← Назад</Link>
+      <Link to={-1} className="back-link" onClick={(e) => { e.preventDefault(); navigate(-1); }}>Назад</Link>
       <div className="image-view">
         <div className="image-stage checkerboard">
           <AuthImage src={image.fileUrl} isPublic={image.isPublic} alt={image.title} />
@@ -118,7 +118,7 @@ export default function ImagePage() {
           )}
           <div className="actions-col">
             <button className={`btn ${image.likedByMe ? 'btn-like-on' : 'btn-ghost'}`} onClick={toggleLike} aria-pressed={image.likedByMe}>
-              ♥ {image.likedByMe ? 'Нравится' : 'Нравится?'} · {image.likesCount}
+              ♥ {image.likedByMe ? 'Вам нравится' : 'Нравится'}: {image.likesCount}
             </button>
             <button className="btn btn-ghost" onClick={download}>⬇ Скачать PNG</button>
             {isOwner ? (

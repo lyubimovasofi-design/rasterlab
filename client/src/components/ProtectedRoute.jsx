@@ -12,7 +12,7 @@ export default function ProtectedRoute({ role, children }) {
   if (role && user.role !== role) {
     return (
       <div className="page narrow">
-        <h1>403 — доступ запрещён</h1>
+        <h1>Нет доступа</h1>
         <p className="muted">Этот раздел доступен только администраторам.</p>
       </div>
     );

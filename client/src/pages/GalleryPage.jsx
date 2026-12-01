@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCategories } from '../hooks/useCategories.js';
 import { EmptyState, ImageCard, Pagination, Spinner } from '../components/ui.jsx';
+import HeroSketch from '../components/HeroSketch.jsx';
 
 const SORTS = [
   ['new', 'Сначала новые'],
@@ -59,17 +60,21 @@ export default function GalleryPage() {
     <div className="page">
       <section className="hero">
         <div>
-          <h1>Рисуйте, обрабатывайте, делитесь</h1>
-          <p>RasterLab — редактор растровой графики прямо в браузере: кисти, фигуры, заливка, фильтры и облачное хранение работ.</p>
+          <h1>Редактор растровой графики в браузере</h1>
+          <p>Рисуйте, правьте фотографии и храните работы на сервере. Ничего не нужно устанавливать.</p>
+          <ul className="hero-facts">
+            <li><b>9</b> инструментов: кисть, фигуры, заливка, текст, выделение</li>
+            <li><b>11</b> фильтров с предпросмотром</li>
+            <li><b>3</b> формата экспорта: PNG, JPEG и WebP</li>
+          </ul>
           <div className="hero-actions">
             <Link to="/editor" className="btn btn-primary btn-lg">Открыть редактор</Link>
             {!user && <Link to="/register" className="btn btn-ghost btn-lg">Создать аккаунт</Link>}
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          {Array.from({ length: 36 }, (_, i) => <span key={i} style={{ '--i': i }} />)}
-        </div>
+        <HeroSketch />
       </section>
+      <h2 className="gallery-title">Работы пользователей</h2>
 
       <section className="toolbar-row" aria-label="Фильтры">
         <input className="search" type="search" placeholder="Поиск по названию, описанию или автору…"

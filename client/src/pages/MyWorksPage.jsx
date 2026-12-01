@@ -71,7 +71,7 @@ export default function MyWorksPage() {
                 <button className="btn btn-sm btn-ghost" onClick={() => toggleVisibility(img)}>
                   {img.isPublic ? 'Скрыть' : 'Опубликовать'}
                 </button>
-                <button className="btn btn-sm btn-danger" onClick={() => remove(img)} aria-label="Удалить">🗑</button>
+                <button className="btn btn-sm btn-danger" onClick={() => remove(img)} >Удалить</button>
               </>} />
             ))}
           </div>

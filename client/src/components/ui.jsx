@@ -27,7 +27,7 @@ export function Pagination({ page, pages, onChange }) {
   for (let p = Math.max(1, page - 2); p <= Math.min(pages, page + 2); p++) nums.push(p);
   return (
     <nav className="pagination" aria-label="Страницы">
-      <button className="btn btn-ghost" disabled={page <= 1} onClick={() => onChange(page - 1)}>←</button>
+      <button className="btn btn-ghost" disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Предыдущая страница">‹</button>
       {nums[0] > 1 && <span className="muted">…</span>}
       {nums.map((p) => (
         <button key={p} className={`btn ${p === page ? 'btn-primary' : 'btn-ghost'}`} onClick={() => onChange(p)} aria-current={p === page ? 'page' : undefined}>
@@ -35,7 +35,7 @@ export function Pagination({ page, pages, onChange }) {
         </button>
       ))}
       {nums[nums.length - 1] < pages && <span className="muted">…</span>}
-      <button className="btn btn-ghost" disabled={page >= pages} onClick={() => onChange(page + 1)}>→</button>
+      <button className="btn btn-ghost" disabled={page >= pages} onClick={() => onChange(page + 1)} aria-label="Следующая страница">›</button>
     </nav>
   );
 }
