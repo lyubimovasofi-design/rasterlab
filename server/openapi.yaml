@@ -1,0 +1,372 @@
+openapi: 3.0.3
+info:
+  title: RasterLab API
+  version: 1.0.0
+  description: |
+    REST API веб-приложения «RasterLab» — графического редактора растровой графики.
+    Аутентификация — JWT в заголовке `Authorization: Bearer <token>`.
+    Роли: **гость** (без токена), **user**, **admin**.
+servers:
+  - url: http://localhost:3000/api
+tags:
+  - name: Auth
+    description: Регистрация и вход
+  - name: Images
+    description: Работы пользователей (CRUD)
+  - name: Dictionaries
+    description: Категории и теги
+  - name: Admin
+    description: Администрирование (только роль admin)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+  responses:
+    BadRequest:
+      description: Ошибка валидации
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthorized:
+      description: Требуется авторизация
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Недостаточно прав / учётная запись заблокирована
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Не найдено
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Conflict:
+      description: Конфликт (запись уже существует)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: { type: string, example: Неверный e-mail или пароль }
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string }
+              message: { type: string }
+    User:
+      type: object
+      properties:
+        id: { type: integer, example: 2 }
+        email: { type: string, example: sofia@rasterlab.local }
+        username: { type: string, example: sofia }
+        role: { type: string, enum: [user, admin] }
+        isBlocked: { type: boolean }
+        createdAt: { type: string, example: '2026-12-01 10:00:00' }
+    AuthResponse:
+      type: object
+      properties:
+        user: { $ref: '#/components/schemas/User' }
+        token: { type: string }
+    Image:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+        fileSize: { type: integer, description: Размер PNG в байтах }
+        isPublic: { type: boolean }
+        userId: { type: integer }
+        author: { type: string }
+        categoryId: { type: integer, nullable: true }
+        category: { type: string, nullable: true }
+        tags: { type: array, items: { type: string } }
+        likesCount: { type: integer }
+        likedByMe: { type: boolean }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        fileUrl: { type: string, example: /api/images/1/file }
+        thumbUrl: { type: string, example: /api/images/1/thumb }
+    ImagePage:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Image' } }
+        total: { type: integer }
+        page: { type: integer }
+        limit: { type: integer }
+        pages: { type: integer }
+    ImageCreate:
+      type: object
+      required: [title, imageData, thumbData]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 100 }
+        description: { type: string, maxLength: 1000 }
+        categoryId: { type: integer, nullable: true }
+        tags: { type: array, maxItems: 10, items: { type: string, maxLength: 30 } }
+        isPublic: { type: boolean, default: false }
+        imageData: { type: string, description: 'PNG в формате data URL (data:image/png;base64,...), до 4096×4096' }
+        thumbData: { type: string, description: Миниатюра PNG в формате data URL }
+    ImageUpdate:
+      type: object
+      description: Все поля необязательны; imageData и thumbData передаются вместе
+      properties:
+        title: { type: string }
+        description: { type: string }
+        categoryId: { type: integer, nullable: true }
+        tags: { type: array, items: { type: string } }
+        isPublic: { type: boolean }
+        imageData: { type: string }
+        thumbData: { type: string }
+    Category:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        imagesCount: { type: integer }
+    Tag:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        imagesCount: { type: integer }
+
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Регистрация пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, username, password]
+              properties:
+                email: { type: string, format: email }
+                username: { type: string, minLength: 3, maxLength: 30 }
+                password: { type: string, minLength: 6, maxLength: 72 }
+      responses:
+        '201': { description: Создан, content: { application/json: { schema: { $ref: '#/components/schemas/AuthResponse' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Вход
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, example: sofia@rasterlab.local }
+                password: { type: string, example: user123 }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AuthResponse' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Текущий пользователь
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { user: { $ref: '#/components/schemas/User' } } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /images:
+    get:
+      tags: [Images]
+      summary: Публичная галерея (поиск, фильтры, сортировка, пагинация)
+      parameters:
+        - { name: search, in: query, schema: { type: string }, description: Поиск по названию, описанию, автору }
+        - { name: categoryId, in: query, schema: { type: integer } }
+        - { name: tag, in: query, schema: { type: string } }
+        - { name: sort, in: query, schema: { type: string, enum: [new, old, popular, title], default: new } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: limit, in: query, schema: { type: integer, default: 12, maximum: 50 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ImagePage' } } } }
+    post:
+      tags: [Images]
+      summary: Сохранить новую работу
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ImageCreate' } } }
+      responses:
+        '201': { description: Создано, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '413': { description: Слишком большой файл }
+  /images/mine:
+    get:
+      tags: [Images]
+      summary: Мои работы (включая приватные)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: sort, in: query, schema: { type: string, enum: [new, old, popular, title] } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ImagePage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /images/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Images]
+      summary: Карточка работы
+      description: Приватная работа доступна только автору и администратору (иначе 404).
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Images]
+      summary: Изменить работу (автор или admin)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ImageUpdate' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Images]
+      summary: Удалить работу (автор или admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204': { description: Удалено }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /images/{id}/file:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Images]
+      summary: PNG-файл изображения
+      responses:
+        '200': { description: PNG, content: { image/png: { schema: { type: string, format: binary } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /images/{id}/thumb:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Images]
+      summary: Миниатюра PNG
+      responses:
+        '200': { description: PNG, content: { image/png: { schema: { type: string, format: binary } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /images/{id}/like:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Images]
+      summary: Поставить отметку «нравится»
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+    delete:
+      tags: [Images]
+      summary: Снять отметку «нравится»
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+
+  /categories:
+    get:
+      tags: [Dictionaries]
+      summary: Список категорий
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Category' } } } } }
+    post:
+      tags: [Dictionaries]
+      summary: Создать категорию (admin)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [name], properties: { name: { type: string } } } } }
+      responses:
+        '201': { description: Создано, content: { application/json: { schema: { $ref: '#/components/schemas/Category' } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /categories/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      tags: [Dictionaries]
+      summary: Переименовать категорию (admin)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [name], properties: { name: { type: string } } } } }
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Dictionaries]
+      summary: Удалить категорию (admin); у работ категория обнуляется
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204': { description: Удалено }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /tags:
+    get:
+      tags: [Dictionaries]
+      summary: Популярные теги
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Tag' } } } } }
+
+  /admin/stats:
+    get:
+      tags: [Admin]
+      summary: Статистика сервиса
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: OK }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: Список пользователей
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /admin/users/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    patch:
+      tags: [Admin]
+      summary: Изменить роль / заблокировать пользователя
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role: { type: string, enum: [user, admin] }
+                isBlocked: { type: boolean }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Admin]
+      summary: Удалить пользователя вместе с его работами
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204': { description: Удалено }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
