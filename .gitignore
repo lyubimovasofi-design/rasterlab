@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+server/data/
+server/storage/
+.env
+*.log
+.DS_Store
+Thumbs.db
+~$*.docx
+.claude/
