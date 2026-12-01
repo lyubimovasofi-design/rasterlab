@@ -60,6 +60,27 @@ await step('Гость открывает галерею', async () => {
   await shot(page, '01-gallery');
 });
 
+await step('Набросок на главной открывается в редакторе', async () => {
+  const box = await page.locator('.sketch canvas').boundingBox();
+  await page.click('.sketch-swatch[aria-label="Краплак"]');
+  await drag(box, [0.1, 0.2], [0.4, 0.3]);
+  await page.click('button:has-text("Продолжить в редакторе")');
+  await page.waitForURL('**/editor');
+  await page.waitForSelector('.toast-info:has-text("черновик")');
+  assert((await page.locator('.toast-error').count()) === 0, 'ошибка при восстановлении черновика');
+  // красный штрих из наброска должен оказаться на холсте редактора
+  const red = await page.evaluate(() => {
+    const c = document.querySelector('.canvas-holder canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] < 80 && d[i + 2] < 80) return true;
+    return false;
+  });
+  assert(red, 'набросок не перенесён в редактор');
+  await page.evaluate(() => localStorage.removeItem('rasterlab.draft'));
+  await page.goto(BASE);
+  await page.waitForSelector('.card');
+});
+
 await step('Поиск и фильтр по тегу', async () => {
   await page.fill('.search', 'закат');
   await page.waitForFunction(() => document.querySelectorAll('.card').length === 1);
@@ -100,6 +121,9 @@ await step('Регистрация нового пользователя', async
   await page.fill('input[autocomplete=username]', newUser.username);
   await page.locator('input[type=password]').nth(0).fill(newUser.password);
   await page.locator('input[type=password]').nth(1).fill(newUser.password);
+  const left = await page.locator('.field-error').count();
+  assert(left === 0, `после исправления полей осталось ${left} сообщений об ошибках`);
+  await shot(page, '04a-register-filled');
   await page.click('button:has-text("Зарегистрироваться")');
   await page.waitForURL('**/editor');
   await page.waitForSelector('.user-name');
@@ -138,7 +162,7 @@ await step('Редактор: рисование кистью, фигурами,
   await page.mouse.up();
   // надпись
   await page.keyboard.press('t');
-  await page.locator('.swatch-main input').fill('#2d2a6e');
+  await page.locator('.swatch-main input').fill('#1e2321');
   await page.mouse.click(box.x + box.width * 0.05, box.y + box.height * 0.08);
   await page.waitForSelector('.text-input');
   await page.waitForFunction(() => document.activeElement?.classList.contains('text-input'));
@@ -192,12 +216,15 @@ await step('Карточка работы (Read) и отметка «нрави�
   assert((await page.textContent('.image-info h1')) === 'Закат в горах', 'неверное название');
   await page.click('button:has-text("Нравится")');
   await page.waitForSelector('.btn-like-on');
+  await page.waitForTimeout(250);
   await shot(page, '08-image-page');
 });
 
 await step('Изменение свойств работы (Update)', async () => {
   await page.click('button:has-text("Свойства")');
   await page.fill('.modal input:not([type=checkbox])', 'Закат в горах (ред.)');
+  await page.fill('.modal input[placeholder="пейзаж, закат"]', 'горы, закат, e2e, редактирование');
+  await shot(page, '08a-update-dialog');
   await page.click('.modal-foot button:has-text("Сохранить")');
   await page.waitForFunction(() => document.querySelector('.image-info h1')?.textContent === 'Закат в горах (ред.)');
 });
@@ -248,6 +275,11 @@ await step('Администратор удаляет чужую работу (D
   page.once('dialog', (d) => d.accept());
   await page.click('.image-info button:has-text("Удалить")');
   await page.waitForURL(`${BASE}/`);
+  await page.waitForSelector('.toast-success');
+  // Доказательство удаления: карточка работы больше не открывается
+  await page.goto(`${BASE}/images/${savedId}`);
+  await page.waitForSelector('h1:has-text("Работа не найдена")');
+  await shot(page, '12a-delete-result');
   const res = await page.request.get(`${BASE}/api/images/${savedId}`);
   assert(res.status() === 404, 'работа не удалена');
 });
