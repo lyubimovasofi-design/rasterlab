@@ -141,6 +141,7 @@ await step('Редактор: рисование кистью, фигурами,
   await page.locator('.swatch-main input').fill('#2d2a6e');
   await page.mouse.click(box.x + box.width * 0.05, box.y + box.height * 0.08);
   await page.waitForSelector('.text-input');
+  await page.waitForFunction(() => document.activeElement?.classList.contains('text-input'));
   await page.keyboard.type('RasterLab');
   await page.keyboard.press('Enter');
   await page.waitForSelector('.text-input', { state: 'detached' });
