@@ -22,7 +22,7 @@ export const p = (...texts) => texts.forEach((text) => add({ kind: 'p', text }))
 export const pNoIndent = (text, opts = {}) => add({ kind: 'p', text, noIndent: true, ...opts });
 export const ul = (items) => items.forEach((text) => add({ kind: 'li', text, list: 'dash' }));
 export const ol = (items, opts = {}) => { const id = `num${nodes.length}`; items.forEach((text) => add({ kind: 'li', text, list: id, ...opts })); };
-export const fig = (key, file, caption, maxW = 600, maxH = 760) => add({ kind: 'fig', key, file, caption, maxW, maxH });
+export const fig = (key, file, caption, maxW = 480, maxH = 700) => add({ kind: 'fig', key, file, caption, maxW, maxH });
 export const tab = (key, caption, headers, rows, widths, opts = {}) => add({ kind: 'tab', key, caption, headers, rows, widths, ...opts });
 export const code = (text, caption) => add({ kind: 'code', text, caption });
 export const pageBreak = () => add({ kind: 'break' });
@@ -68,8 +68,9 @@ export function render() {
   const figNo = {}; const tabNo = {};
   let f = 0; let t = 0;
   for (const n of nodes) {
-    if (n.kind === 'fig') figNo[n.key] = ++f;
-    if (n.kind === 'tab' && n.key) tabNo[n.key] = ++t;
+    // В приложениях нумерация своя (label: «Г.1»), в основной части — сквозная
+    if (n.kind === 'fig') figNo[n.key] = n.label || ++f;
+    if (n.kind === 'tab' && n.key) tabNo[n.key] = n.label || ++t;
   }
   const resolve = (s) => s
     .replace(/\{fig:([\w-]+)\}/g, (_, k) => { if (!figNo[k]) throw new Error(`нет рисунка ${k}`); return String(figNo[k]); })
@@ -86,7 +87,11 @@ export function render() {
           alignment: n.left ? AlignmentType.LEFT : AlignmentType.CENTER,
           indent: n.left ? { firstLine: INDENT } : undefined,
           pageBreakBefore: n.noBreak ? false : true,
-          children: [new TextRun({ text: n.text, font: FONT, bold: true, size: 28 })],
+          children: [
+            new TextRun({ text: n.text, font: FONT, bold: true, size: 28 }),
+            // Для приложений: «(обязательное)» и название — в том же заголовке, чтобы попасть в оглавление
+            ...(n.sub || []).map((s) => new TextRun({ text: s.text, font: FONT, bold: s.bold, size: 28, break: 1 })),
+          ],
         }));
         break;
       case 'h2':
