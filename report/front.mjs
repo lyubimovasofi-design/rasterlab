@@ -1,81 +1,79 @@
-// Титульный лист и лист задания. Поля, которые студент должен заполнить сам,
-// выделены жёлтым цветом (наименование вуза, группа, руководитель и т. п.).
+// Титульный лист и лист задания.
 import { AlignmentType, Paragraph, PageBreak, TextRun, TabStopType } from 'docx';
 import { FONT, center, line } from './lib.mjs';
 
-const Y = 'yellow';
 const blank = (n = 1) => Array.from({ length: n }, () => new Paragraph({ spacing: { line: 360 }, children: [] }));
 const TOPIC = '«Разработка веб-приложения (SPA) графический редактор для работы с растровой графикой»';
 
+const DEPARTMENT = 'ДЕПАРТАМЕНТ ОБРАЗОВАНИЯ И НАУКИ ГОРОДА МОСКВЫ';
+const ORG_TYPE = 'Государственное бюджетное профессиональное образовательное учреждение города Москвы';
+const ORG_NAME = '«Колледж связи № 54» имени П. М. Вострухина';
+const MDK = 'МДК.09.01 Проектирование и разработка веб-приложений';
+const SPECIALTY = '09.02.07 Информационные системы и программирование';
+const GROUP = '4ИСП9‑46'; // неразрывный дефис: номер группы не переносится
+
+const right = { indent: { left: 4536 }, lineSpacing: 276 };
+
 export function titlePage() {
   return [
-    center('МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ', { size: 24 }),
-    center('[Полное наименование образовательной организации]', { size: 24, highlight: Y }),
-    center('[Институт / факультет]', { size: 24, highlight: Y }),
-    center('Кафедра [наименование кафедры]', { size: 24, highlight: Y, after: 0 }),
-    ...blank(4),
-    center('КУРСОВАЯ РАБОТА', { bold: true, size: 32 }),
-    center('по дисциплине «[Веб-разработка]»', { highlight: Y }),
-    ...blank(1),
-    center('на тему:', {}),
-    center(TOPIC, { bold: true }),
+    center(DEPARTMENT, { size: 24 }),
+    center(ORG_TYPE, { size: 24 }),
+    center(ORG_NAME, { size: 24, bold: true }),
     ...blank(3),
-    line([{ text: 'Выполнила: студентка группы ' }, { text: '[номер группы]', highlight: Y }], { indent: { left: 4536 }, lineSpacing: 276 }),
-    line(['Любимова Софья Дмитриевна'], { indent: { left: 4536 }, lineSpacing: 276 }),
-    line(['_______________ (подпись)'], { indent: { left: 4536 }, after: 240, lineSpacing: 276 }),
-    line(['Проверил(а): ', { text: '[должность, учёная степень]', highlight: Y }], { indent: { left: 4536 }, lineSpacing: 276 }),
-    line([{ text: '[Фамилия И. О. руководителя]', highlight: Y }], { indent: { left: 4536 }, lineSpacing: 276 }),
-    line(['_______________ (подпись)'], { indent: { left: 4536 }, after: 240, lineSpacing: 276 }),
-    line(['Оценка: _______________'], { indent: { left: 4536 }, lineSpacing: 276 }),
-    line(['Дата: «___» ____________ 2026 г.'], { indent: { left: 4536 }, lineSpacing: 276 }),
+    center('КУРСОВАЯ РАБОТА', { bold: true, size: 32 }),
+    center(`по ${MDK}`),
+    center(`Специальность ${SPECIALTY}`, { after: 120 }),
+    center('на тему:'),
+    center(TOPIC, { bold: true }),
     ...blank(2),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { line: 360 },
-      children: [new TextRun({ text: '[Город]', font: FONT, size: 28, highlight: Y }), new TextRun({ text: ' 2026', font: FONT, size: 28 })],
-    }),
+    line([`Выполнила: студентка группы ${GROUP}`], right),
+    line(['Любимова Софья Дмитриевна'], right),
+    line(['_______________ (подпись)'], { ...right, after: 240 }),
+    line(['Руководитель: преподаватель'], right),
+    line(['Кандыбаева А.'], right),
+    line(['_______________ (подпись)'], { ...right, after: 240 }),
+    line(['Оценка: _______________'], right),
+    line(['Дата: «___» ____________ 2026 г.'], right),
+    ...blank(2),
+    center('Москва 2026'),
     new Paragraph({ children: [new PageBreak()] }),
   ];
 }
 
 const item = (num, label, value) => new Paragraph({
   alignment: AlignmentType.JUSTIFIED,
-  spacing: { line: 312, after: 60 },
+  spacing: { line: 300, after: 40 },
   children: [
     new TextRun({ text: `${num} ${label}`, font: FONT, size: 28, bold: true }),
-    ...(Array.isArray(value) ? value : [value]).map((v) => (typeof v === 'string'
-      ? new TextRun({ text: v, font: FONT, size: 28 })
-      : new TextRun({ font: FONT, size: 28, ...v }))),
+    new TextRun({ text: value, font: FONT, size: 28 }),
   ],
+});
+
+const signature = (left, rightText) => new Paragraph({
+  spacing: { line: 360 },
+  tabStops: [{ type: TabStopType.LEFT, position: 5000 }],
+  children: [new TextRun({ text: `${left}\t_____________ / ${rightText} /`, font: FONT, size: 28 })],
 });
 
 export function assignmentPage() {
   return [
-    center('[Наименование образовательной организации]', { size: 24, highlight: Y }),
-    center('Кафедра [наименование кафедры]', { size: 24, highlight: Y, after: 240 }),
+    center(ORG_TYPE, { size: 24 }),
+    center(ORG_NAME, { size: 24, bold: true, after: 240 }),
     center('ЗАДАНИЕ', { bold: true }),
     center('на курсовую работу', { after: 240 }),
-    line([{ text: 'Студентке: ', bold: true }, 'Любимовой Софье Дмитриевне, группа ', { text: '[номер группы]', highlight: Y }], { after: 60 }),
-    line([{ text: 'Дисциплина: ', bold: true }, { text: '[Веб-разработка]', highlight: Y }], { after: 120 }),
-    item('1', 'Тема работы: ', TOPIC.slice(1, -1) + '.'),
+    line([{ text: 'Студентке: ', bold: true }, `Любимовой Софье Дмитриевне, группа ${GROUP}`], { after: 60, lineSpacing: 312 }),
+    line([{ text: 'Специальность: ', bold: true }, SPECIALTY], { after: 60, lineSpacing: 312 }),
+    line([{ text: 'Междисциплинарный курс: ', bold: true }, MDK], { after: 120, lineSpacing: 312 }),
+    item('1', 'Тема работы: ', `${TOPIC.slice(1, -1)}.`),
     item('2', 'Срок сдачи законченной работы: ', '10 декабря 2026 г.'),
-    item('3', 'Исходные данные: ', 'методические указания к курсовому проекту по веб-разработке; приложение должно поддерживать не менее двух ролей пользователей, операции CRUD как минимум для одной сущности, регистрацию и авторизацию, работу с базой данных; технологический стек выбирается студентом.'),
+    item('3', 'Исходные данные: ', 'методические указания к курсовому проекту; приложение должно поддерживать не менее двух ролей пользователей, операции CRUD как минимум для одной сущности, регистрацию и авторизацию, работу с базой данных; технологический стек выбирается студентом.'),
     item('4', 'Содержание пояснительной записки: ', 'введение; анализ предметной области; техническое задание; проектирование (архитектура, база данных, API, интерфейс); реализация; тестирование; заключение; список использованных источников; приложения.'),
     item('5', 'Перечень графического материала: ', 'диаграмма вариантов использования, схема архитектуры, ER-диаграмма базы данных, прототип интерфейса, снимки экрана ключевых сценариев.'),
-    item('6', 'Результаты, представляемые к защите: ', 'исходный код в Git-репозитории, работающее приложение, документация API (OpenAPI), пояснительная записка.'),
-    item('7', 'Дата выдачи задания: ', { text: '«___» ____________ 2026 г.', highlight: Y }),
+    item('6', 'Результаты, представляемые к защите: ', 'исходный код в Git-репозитории, работающее приложение, документация API (OpenAPI, Postman), пояснительная записка.'),
+    item('7', 'Дата выдачи задания: ', '«___» ____________ 2026 г.'),
+    signature('Руководитель', 'А. Кандыбаева'),
     ...blank(1),
-    new Paragraph({
-      spacing: { line: 360 },
-      tabStops: [{ type: TabStopType.LEFT, position: 5000 }],
-      children: [new TextRun({ text: 'Руководитель\t_____________ / ', font: FONT, size: 28 }), new TextRun({ text: '[И. О. Фамилия]', font: FONT, size: 28, highlight: Y }), new TextRun({ text: ' /', font: FONT, size: 28 })],
-    }),
-    ...blank(1),
-    new Paragraph({
-      spacing: { line: 360 },
-      tabStops: [{ type: TabStopType.LEFT, position: 5000 }],
-      children: [new TextRun({ text: 'Задание принял к исполнению\t_____________ / С. Д. Любимова /', font: FONT, size: 28 })],
-    }),
+    signature('Задание приняла к исполнению', 'С. Д. Любимова'),
     new Paragraph({ children: [new PageBreak()] }),
   ];
 }
