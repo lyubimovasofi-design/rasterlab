@@ -15,11 +15,12 @@
 | Пояснительная записка | [docs/Пояснительная_записка_RasterLab.docx](docs/Пояснительная_записка_RasterLab.docx), копия в [PDF](docs/Пояснительная_записка_RasterLab.pdf) |
 | Описание API (OpenAPI) | [server/openapi.yaml](server/openapi.yaml); после запуска Swagger UI открывается по адресу http://localhost:3000/api/docs |
 | Описание API (Postman) | [docs/RasterLab.postman_collection.json](docs/RasterLab.postman_collection.json): 22 запроса с проверкой кода ответа |
-| Схема БД (ER-диаграмма) | [docs/diagrams/er.png](docs/diagrams/er.png) |
+| Схема БД (ER-диаграмма) | [docs/diagrams/er.png](docs/diagrams/er.png), редактируемая версия для draw.io: [docs/diagrams/er.drawio](docs/diagrams/er.drawio) |
 | SQL-скрипт создания таблиц | [docs/sql/schema.sql](docs/sql/schema.sql) |
 | Тестовые (seed) данные | [docs/sql/seed.sql](docs/sql/seed.sql), заполнение базы: `npm run seed` |
 | Скриншоты ключевых сценариев | [docs/screenshots](docs/screenshots): регистрация, создание, просмотр, изменение и удаление работы, админ-панель |
-| Результаты тестов | раздел 5 записки, [docs/e2e-results.json](docs/e2e-results.json), [docs/perf-results.json](docs/perf-results.json) |
+| Результаты тестов | раздел 5 записки, [docs/e2e-results.json](docs/e2e-results.json), [docs/coverage-results.json](docs/coverage-results.json), [docs/perf-results.json](docs/perf-results.json) |
+| CI/CD | [.github/workflows/ci.yml](.github/workflows/ci.yml): тесты, сборка и запуск сервера в GitHub Actions при каждой загрузке |
 
 ## Как запустить
 
@@ -63,7 +64,8 @@ npm start         # сервер на http://localhost:3000
 
 ```bash
 npm test          # 23 интеграционных теста API и 23 модульных теста редактора
-npm run e2e       # 22 сквозных сценария в Microsoft Edge (сервер должен быть запущен)
+npm run e2e       # 23 сквозных сценария в Microsoft Edge (сервер должен быть запущен)
+npm run coverage  # покрытие кода тестами (сервер и алгоритмы редактора)
 npm run perf      # время отклика API: среднее, медиана, 95-й перцентиль
 npx newman run docs/RasterLab.postman_collection.json   # Postman-коллекция на тестовых данных
 ```

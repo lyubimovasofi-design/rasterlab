@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE = process.env.BASE_URL || 'http://localhost:3000';
-const SHOTS = path.resolve(__dirname, '..', 'docs', 'screenshots');
+// E2E_OUT — каталог для скриншотов и результатов (по умолчанию docs/ проекта)
+const OUT = process.env.E2E_OUT ? path.resolve(process.env.E2E_OUT) : path.resolve(__dirname, '..', 'docs');
+const SHOTS = path.join(OUT, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -229,6 +231,26 @@ await step('Изменение свойств работы (Update)', async () =
   await page.waitForFunction(() => document.querySelector('.image-info h1')?.textContent === 'Закат в горах (ред.)');
 });
 
+await step('Защита от XSS: HTML в названии выводится как текст', async () => {
+  const payload = '<img src=x onerror="window.__xss=1">Пейзаж';
+  const token = await page.evaluate(() => localStorage.getItem('rasterlab.token'));
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const res = await page.request.post(`${BASE}/api/images`, {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { title: payload, isPublic: true, imageData: png, thumbData: png },
+  });
+  assert(res.status() === 201, `работа не создана: ${res.status()}`);
+  const { id } = await res.json();
+  await page.goto(`${BASE}/images/${id}`);
+  await page.waitForSelector('.image-info h1');
+  const shown = await page.textContent('.image-info h1');
+  const injected = await page.locator('.image-info img[src="x"]').count();
+  const executed = await page.evaluate(() => window.__xss === 1);
+  await page.request.delete(`${BASE}/api/images/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+  assert(shown === payload, `название искажено: ${shown}`);
+  assert(injected === 0 && !executed, 'HTML из названия попал в разметку страницы');
+});
+
 await step('Мои работы', async () => {
   await page.goto(`${BASE}/my`);
   await page.waitForSelector('.card');
@@ -319,5 +341,5 @@ await browser.close();
 
 const passed = results.filter((r) => r.ok).length;
 console.log(`\nИтого: ${passed}/${results.length} сценариев пройдено`);
-fs.writeFileSync(path.resolve(__dirname, '..', 'docs', 'e2e-results.json'), JSON.stringify(results, null, 2));
+fs.writeFileSync(path.join(OUT, 'e2e-results.json'), JSON.stringify(results, null, 2));
 process.exit(passed === results.length ? 0 : 1);

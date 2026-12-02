@@ -15,7 +15,8 @@
     "test": "npm test --prefix server && npm test --prefix client",
     "e2e": "node e2e/run.mjs",
     "perf": "node e2e/perf.mjs",
-    "report": "node report/build.mjs"
+    "report": "node report/build.mjs",
+    "coverage": "npm run coverage --prefix server && npm run coverage --prefix client"
   },
   "engines": {
     "node": ">=22.13"

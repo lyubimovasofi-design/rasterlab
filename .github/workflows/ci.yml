@@ -1,0 +1,28 @@
+# Непрерывная интеграция: при каждой загрузке в репозиторий и в pull request
+# устанавливаются зависимости, выполняются тесты и собирается клиент.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Установка зависимостей
+        run: npm run install:all
+      - name: Интеграционные тесты API и модульные тесты редактора
+        run: npm test
+      - name: Сборка клиента
+        run: npm run build
+      - name: Тестовые данные и запуск сервера
+        run: |
+          npm run seed
+          (npm start &) && sleep 3
+          curl --fail http://localhost:3000/api/health

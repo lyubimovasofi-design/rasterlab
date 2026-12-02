@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 790" width="1100" height="790" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .frame { fill: #fff; stroke: #444; stroke-width: 2; }
+      .bar { fill: #eee; stroke: #888; stroke-width: 1.2; }
+      .blk { fill: #d6d6d6; stroke: #888; stroke-width: 1.1; }
+      .ln { fill: #c9c9c9; }
+      .x { stroke: #aaa; stroke-width: 1.1; }
+      .t { font-size: 13px; fill: #333; }
+      .s { font-size: 11px; fill: #555; }
+      .h { font-size: 15px; font-weight: 700; fill: #222; }
+    </style>
+  </defs>
+  <rect width="1100" height="790" fill="#fafafa"/>
+  <text x="550" y="26" text-anchor="middle" font-size="20" font-weight="700" fill="#222">Прототипы ключевых экранов (wireframe)</text>
+
+  <!-- 1. Главная -->
+  <g transform="translate(20,46)">
+    <text class="h" x="0" y="0">1. Главная страница и галерея</text>
+    <rect class="frame" x="0" y="10" width="520" height="340"/>
+    <rect class="bar" x="0" y="10" width="520" height="30"/>
+    <rect class="blk" x="10" y="17" width="70" height="16"/><text class="s" x="110" y="29">Галерея · Редактор · Мои работы</text>
+    <rect class="blk" x="440" y="17" width="70" height="16"/>
+    <rect class="ln" x="20" y="58" width="190" height="16"/><rect class="ln" x="20" y="80" width="160" height="16"/>
+    <rect class="ln" x="20" y="106" width="200" height="8"/><rect class="ln" x="20" y="120" width="180" height="8"/>
+    <rect class="blk" x="20" y="140" width="90" height="24"/><rect class="blk" x="118" y="140" width="90" height="24"/>
+    <rect class="frame" x="270" y="54" width="230" height="120"/><path class="x" d="M270 54L500 174M500 54L270 174"/>
+    <text class="s" x="300" y="190">живой холст для пробного рисунка</text>
+    <rect class="blk" x="20" y="204" width="300" height="20"/><rect class="blk" x="328" y="204" width="80" height="20"/><rect class="blk" x="414" y="204" width="86" height="20"/>
+    <g>
+      <rect class="frame" x="20" y="236" width="110" height="74"/><path class="x" d="M20 236L130 310M130 236L20 310"/>
+      <rect class="frame" x="140" y="236" width="110" height="74"/><path class="x" d="M140 236L250 310M250 236L140 310"/>
+      <rect class="frame" x="260" y="236" width="110" height="74"/><path class="x" d="M260 236L370 310M370 236L260 310"/>
+      <rect class="frame" x="380" y="236" width="120" height="74"/><path class="x" d="M380 236L500 310M500 236L380 310"/>
+      <rect class="ln" x="20" y="316" width="80" height="8"/><rect class="ln" x="140" y="316" width="80" height="8"/><rect class="ln" x="260" y="316" width="80" height="8"/><rect class="ln" x="380" y="316" width="80" height="8"/>
+    </g>
+    <text class="s" x="200" y="342">‹ 1 2 3 ›  пагинация</text>
+  </g>
+
+  <!-- 2. Карточка работы -->
+  <g transform="translate(560,46)">
+    <text class="h" x="0" y="0">2. Карточка работы</text>
+    <rect class="frame" x="0" y="10" width="520" height="340"/>
+    <rect class="bar" x="0" y="10" width="520" height="30"/>
+    <rect class="blk" x="10" y="17" width="70" height="16"/><rect class="blk" x="440" y="17" width="70" height="16"/>
+    <rect class="frame" x="20" y="56" width="300" height="270"/><path class="x" d="M20 56L320 326M320 56L20 326"/>
+    <text class="t" x="120" y="196">изображение</text>
+    <rect class="ln" x="340" y="58" width="150" height="18"/>
+    <rect class="ln" x="340" y="86" width="110" height="10"/>
+    <text class="s" x="340" y="120">Размер · Файл · Категория · Дата</text>
+    <rect class="ln" x="340" y="128" width="160" height="8"/><rect class="ln" x="340" y="142" width="140" height="8"/>
+    <rect class="blk" x="340" y="170" width="160" height="24"/><text class="s" x="372" y="186">Нравится</text>
+    <rect class="blk" x="340" y="200" width="160" height="24"/><text class="s" x="372" y="216">Скачать PNG</text>
+    <rect class="blk" x="340" y="230" width="160" height="24"/><text class="s" x="372" y="246">Редактировать</text>
+    <rect class="blk" x="340" y="260" width="160" height="24"/><text class="s" x="372" y="276">Свойства</text>
+    <rect class="blk" x="340" y="290" width="160" height="24"/><text class="s" x="372" y="306">Удалить</text>
+  </g>
+
+  <!-- 3. Вход / регистрация -->
+  <g transform="translate(20,426)">
+    <text class="h" x="0" y="0">3. Вход и регистрация</text>
+    <rect class="frame" x="0" y="10" width="520" height="340"/>
+    <rect class="bar" x="0" y="10" width="520" height="30"/>
+    <rect class="blk" x="10" y="17" width="70" height="16"/><rect class="blk" x="440" y="17" width="70" height="16"/>
+    <rect class="frame" x="140" y="60" width="240" height="270"/>
+    <rect class="ln" x="160" y="76" width="110" height="16"/>
+    <text class="s" x="160" y="114">E-mail</text><rect class="blk" x="160" y="120" width="200" height="22"/>
+    <text class="s" x="160" y="160">Имя пользователя</text><rect class="blk" x="160" y="166" width="200" height="22"/>
+    <text class="s" x="160" y="206">Пароль</text><rect class="blk" x="160" y="212" width="200" height="22"/>
+    <text class="s" x="160" y="250" fill="#b3362e">сообщение об ошибке под полем</text>
+    <rect class="blk" x="160" y="262" width="200" height="26"/><text class="s" x="214" y="279">Зарегистрироваться</text>
+    <text class="s" x="168" y="312">Уже есть аккаунт? Войдите</text>
+  </g>
+
+  <!-- 4. Админ-панель -->
+  <g transform="translate(560,426)">
+    <text class="h" x="0" y="0">4. Админ-панель</text>
+    <rect class="frame" x="0" y="10" width="520" height="340"/>
+    <rect class="bar" x="0" y="10" width="520" height="30"/>
+    <rect class="blk" x="10" y="17" width="70" height="16"/><rect class="blk" x="440" y="17" width="70" height="16"/>
+    <rect class="ln" x="20" y="54" width="130" height="18"/>
+    <text class="t" x="20" y="96">Статистика</text><text class="t" x="110" y="96">Пользователи</text><text class="t" x="220" y="96">Категории</text>
+    <rect class="blk" x="20" y="108" width="220" height="22"/>
+    <rect class="bar" x="20" y="142" width="480" height="24"/>
+    <text class="s" x="28" y="158">ID   Пользователь   E-mail   Роль   Работ   Статус   Действия</text>
+    <rect class="frame" x="20" y="166" width="480" height="26"/><rect class="blk" x="420" y="171" width="70" height="16"/>
+    <rect class="frame" x="20" y="192" width="480" height="26"/><rect class="blk" x="420" y="197" width="70" height="16"/>
+    <rect class="frame" x="20" y="218" width="480" height="26"/><rect class="blk" x="420" y="223" width="70" height="16"/>
+    <rect class="frame" x="20" y="244" width="480" height="26"/><rect class="blk" x="420" y="249" width="70" height="16"/>
+    <text class="s" x="210" y="300">‹ 1 2 ›  пагинация</text>
+    <text class="s" x="20" y="330">роль меняется списком, блокировка и удаление — кнопками в строке</text>
+  </g>
+</svg>

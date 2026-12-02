@@ -22,7 +22,7 @@ export const p = (...texts) => texts.forEach((text) => add({ kind: 'p', text }))
 export const pNoIndent = (text, opts = {}) => add({ kind: 'p', text, noIndent: true, ...opts });
 export const ul = (items) => items.forEach((text) => add({ kind: 'li', text, list: 'dash' }));
 export const ol = (items, opts = {}) => { const id = `num${nodes.length}`; items.forEach((text) => add({ kind: 'li', text, list: id, ...opts })); };
-export const fig = (key, file, caption, maxW = 480, maxH = 700) => add({ kind: 'fig', key, file, caption, maxW, maxH });
+export const fig = (key, file, caption, maxW = 440, maxH = 640) => add({ kind: 'fig', key, file, caption, maxW, maxH });
 export const tab = (key, caption, headers, rows, widths, opts = {}) => add({ kind: 'tab', key, caption, headers, rows, widths, ...opts });
 export const code = (text, caption) => add({ kind: 'code', text, caption });
 export const pageBreak = () => add({ kind: 'break' });
