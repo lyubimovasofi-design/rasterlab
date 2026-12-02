@@ -13,6 +13,8 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  // За nginx адрес клиента берётся из X-Forwarded-For (нужно ограничителю частоты входа)
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
 
   app.use(
     helmet({

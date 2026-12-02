@@ -10,6 +10,10 @@ const env = process.env;
 export const config = {
   env: env.NODE_ENV || 'development',
   port: Number(env.PORT) || 3000,
+  // Адрес, на котором слушает сервер; за обратным прокси (nginx) — 127.0.0.1
+  host: env.HOST || undefined,
+  // Число доверенных прокси перед приложением (nginx на сервере — 1)
+  trustProxy: Number(env.TRUST_PROXY) || 0,
   // Путь к файлу SQLite. ":memory:" используется в тестах.
   dbFile: env.DB_FILE || path.join(ROOT_DIR, 'data', 'rasterlab.db'),
   // Каталог, где лежат PNG-файлы изображений и миниатюр
